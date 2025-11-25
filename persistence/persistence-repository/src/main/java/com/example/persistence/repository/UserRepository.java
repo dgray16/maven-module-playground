@@ -1,0 +1,17 @@
+package com.example.persistence.repository;
+
+import com.example.persistence.model.entity.User;
+import org.springframework.data.jpa.repository.EntityGraph;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+import java.util.stream.Stream;
+
+public interface UserRepository extends JpaRepository<User, Long> {
+
+    @EntityGraph(attributePaths = "orders")
+    Optional<User> findByName(final String name);
+
+    Stream<User> findAllByActiveIsFalse();
+
+}
